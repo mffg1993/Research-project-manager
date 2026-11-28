@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Research Project Manager",
+  "version": "0.16.1",
+  "description": "A private, local-first workspace for research projects, tasks, notes and references.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "clipboardWrite",
+    "downloads"
+  ],
+  "action": {
+    "default_title": "Open Research Project Manager"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://api.github.com/*"
+  ]
+}

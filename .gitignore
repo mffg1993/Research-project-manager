@@ -1,0 +1,14 @@
+# Packages and local browser backups
+*.zip
+research-workspace-backup*.json
+*-conflict-copies.json
+
+# Local secrets and environment settings
+.env
+.env.*
+*.pem
+*.key
+
+# Operating system files
+.DS_Store
+Thumbs.db

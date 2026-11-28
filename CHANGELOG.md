@@ -1,0 +1,28 @@
+# Changelog
+
+## 0.16.1 — early beta
+
+- Review possible duplicate collaborators and safely combine confirmed matches.
+
+## 0.16.0 — early beta
+
+- Support multiple collaborator affiliations and optional ORCID identifiers.
+
+## 0.15.2 — early beta
+
+- Add optional collaborator affiliations and role tags.
+- Allow a preferred backup folder in Settings, with a Save As fallback.
+
+## 0.15.1 — early beta
+
+- Show the installed version at the bottom of the sidebar.
+
+## 0.15.0 — early beta
+
+- Show open project-manager tasks due today or overdue on the workspace overview.
+- Allow Snooze only from that overview section, choosing a new due date.
+- Include project colors, statuses, archiving, leaders, task assignments, notes and subtasks, reordering, links and sticky notes.
+- Include research questions, future directions, a general idea pool and a collaborator pool.
+- Support optional GitHub sync, project conflict review, and linked Markdown Tasks checklists.
+
+Chrome, authenticated GitHub sync and multi-computer workflows still require hands-on testing. Export backups before updates and conflict resolution.

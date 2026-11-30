@@ -5,31 +5,31 @@ const schedule=()=>chrome.alarms.create(PERIOD,{periodInMinutes:1});chrome.runti
 chrome.storage.onChanged.addListener((changes,area)=>{if(area!=='local')return;if(changes.workspace&&!changes.syncRevision)chrome.alarms.create(DEBOUNCE,{delayInMinutes:0.5});if(changes.githubConnection){schedule();chrome.alarms.create(DEBOUNCE,{delayInMinutes:0.5})}});
 chrome.alarms.onAlarm.addListener(a=>{if(a.name===PERIOD||a.name===DEBOUNCE)void queueSync();if(a.name===PERIOD)void refreshArxivMorning()});
 const arxivDay=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const arxivStamp=d=>d.toISOString().slice(0,19).replace(/[-:T]/g,'');
 let arxivRunning=false;
-const ARXIV_ORIGIN='https://rss.arxiv.org/*';
+const ARXIV_ORIGIN='https://export.arxiv.org/*';
 async function refreshArxivMorning(force=false){
   if(arxivRunning)return {ok:false,error:'An arXiv refresh is already running.'};
   if(!force&&new Date().getHours()<8)return {ok:false,error:'The morning refresh starts at 8 a.m.'};
   arxivRunning=true;
   try{
-    const stored=await chrome.storage.local.get(['arxivPrefs','arxivDailyFeeds','arxivFeedAttemptAt','arxivFeedAttemptKey']);
+    const stored=await chrome.storage.local.get(['arxivPrefs','arxivFeedRaw','arxivFeedAttemptAt','arxivFeedAttemptKey']);
     const categories=stored.arxivPrefs?.categories||['physics.optics','quant-ph'];
     const now=new Date(),day=arxivDay(now);
-    if(!Array.isArray(categories)||!categories.length||categories.some(c=>typeof c!=='string'||!/^[-A-Za-z0-9.]{1,45}$/.test(c)))return {ok:false,error:'Choose valid arXiv subjects in Settings.'};
-    const sameCategories=JSON.stringify(categories);
-    if(!force&&stored.arxivDailyFeeds?.some(f=>f.day===day&&JSON.stringify(f.categories)===sameCategories))return {ok:true};
+    if(!Array.isArray(categories)||!categories.length)return {ok:false,error:'Choose an arXiv subject in Settings.'};
+    if(!force&&stored.arxivFeedRaw?.day===day&&JSON.stringify(stored.arxivFeedRaw.categories)===JSON.stringify(categories))return {ok:true};
     const attemptKey=day+':'+JSON.stringify(categories);
     if(!force&&stored.arxivFeedAttemptKey===attemptKey&&Date.now()-(stored.arxivFeedAttemptAt||0)<60*60*1000)return {ok:false,error:'Waiting to retry arXiv.'};
     if(!await chrome.permissions.contains({origins:[ARXIV_ORIGIN]}))return {ok:false,error:'Allow arXiv access from the Today in arXiv tab.'};
     await chrome.storage.local.set({arxivFeedAttemptAt:Date.now(),arxivFeedAttemptKey:attemptKey});
-    const response=await fetch('https://rss.arxiv.org/atom/'+categories.join('+'));
+    const start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-2),end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+    const query='('+categories.map(c=>'cat:'+c).join(' OR ')+') AND submittedDate:['+arxivStamp(start)+' TO '+arxivStamp(end)+']';
+    const response=await fetch('https://export.arxiv.org/api/query?search_query='+encodeURIComponent(query)+'&start=0&max_results=200&sortBy=submittedDate&sortOrder=descending');
     if(!response.ok)throw Error('arXiv request failed ('+response.status+').');
     const xml=await response.text();if(!xml.includes('<feed'))throw Error('arXiv feed was unavailable.');
-    const firstDay=arxivDay(new Date(now.getFullYear(),now.getMonth(),now.getDate()-2));
-    const previous=(Array.isArray(stored.arxivDailyFeeds)?stored.arxivDailyFeeds:[]).filter(f=>f.day>=firstDay&&f.day!==day&&JSON.stringify(f.categories)===sameCategories);
-    await chrome.storage.local.set({arxivDailyFeeds:[...previous,{day,categories,fetchedAt:new Date().toISOString(),xml}],arxivFeedError:''});
+    await chrome.storage.local.set({arxivFeedRaw:{day,categories,fetchedAt:new Date().toISOString(),xml},arxivFeedError:''});
     return {ok:true};
-  }catch(error){const message=error instanceof TypeError?'Could not reach arXiv. Check the extension’s Site access for rss.arxiv.org, then try Refresh.':error.message||'Could not refresh arXiv.';await chrome.storage.local.set({arxivFeedError:message});return {ok:false,error:message}}
+  }catch(error){const message=error instanceof TypeError?'Could not reach arXiv. Check the extension’s Site access for export.arxiv.org, then try Refresh.':error.message||'Could not refresh arXiv.';await chrome.storage.local.set({arxivFeedError:message});return {ok:false,error:message}}
   finally{arxivRunning=false}
 }
 const apiPath=p=>p.split('/').map(encodeURIComponent).join('/');const enc=t=>{let bytes=new TextEncoder().encode(t),s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s)};const dec=s=>new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));

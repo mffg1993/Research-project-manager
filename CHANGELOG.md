@@ -1,11 +1,10 @@
 # Changelog
 
-## 0.17.3 — early beta
+## 0.17.3 — cross-browser test builds
 
-- Use arXiv’s official Atom announcement feed, so papers released today appear even if originally submitted earlier.
-- Keep daily snapshots for the current and previous two calendar days; show newly announced and cross-listed papers with full abstracts.
-- Request the narrow `rss.arxiv.org` permission instead of the old search API host.
-
+- Package Firefox with a Manifest V3 background script and stable Gecko add-on ID.
+- Package Safari with the shared Manifest V3 background service worker; prepare both browser builds with the promise-based `browser` API namespace.
+- Document temporary installation, signing and cross-browser acceptance checks. The arXiv feed still needs live investigation.
 
 ## 0.17.2 — early beta
 

@@ -57,4 +57,4 @@ Keep backups outside the extension's folder and do not commit them to the source
 
 ## New workspace data
 
-The Inbox and uploaded badge sync together in `<workspace-folder>/workspace-meta.json`. Each project carries its own milestones and reference notes in `project.json`. Your personal **Me** selection, arXiv subject choice and paper cache stay in each browser profile and are not in workspace backups. The Inbox and badge file has independent conflict detection: if edited on both computers, export a backup and compare before changing either copy.
+Project order, the Inbox and uploaded badge sync together in `<workspace-folder>/workspace-meta.json`. Each project carries its own milestones and reference notes in `project.json`. Your personal **Me** selection, arXiv subject choice and paper cache stay in each browser profile and are not in workspace backups. The workspace metadata file has independent conflict detection: if edited on both computers, export a backup and compare before changing either copy.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.1 — early beta
+
+- Drag project cards or sidebar entries to reorder projects. The order persists locally, in backups and in GitHub workspace metadata.
+- Allow Alt+Up and Alt+Down on a focused project as a keyboard alternative.
+
+
 ## 0.17.0 — early beta
 
 - Add quick capture Inbox, milestones, collaborator handoffs, reference notes and BibTeX import.

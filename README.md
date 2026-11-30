@@ -1,6 +1,6 @@
 # Research Project Manager
 
-**Version 0.17.0 · Early beta · Chrome desktop**
+**Version 0.17.1 · Early beta · Chrome desktop**
 
 ## Start here
 
@@ -15,8 +15,9 @@ This repository contains the complete unpacked Chrome extension. For a first ins
 A separate, local-first browser extension for research projects. The local workspace runs without a server or account. Optionally connect to GitHub to sync your project data and share checklists with Markdown Tasks. It does not require ChatGPT or Google Drive.
 
 
-## New in 0.17.0
+## New in 0.17.x
 
+- **Project order:** Drag project cards on the overview or project names in the sidebar to arrange them. The same order is used in both places, survives reloads and backups, and syncs in `workspace-meta.json`. In archive view, archived projects can be reordered separately. Alt+Up and Alt+Down move a focused project one place.
 - **Capture → Inbox:** Save a task, idea or link quickly, then use **Move to project** to file it. Inbox contents are in JSON backups and sync with the workspace badge through `workspace-meta.json`.
 - **Collaborator pool → Add myself / This is me:** Identify your own collaborator profile. The identity choice stays on this browser; the person itself can sync. When combining duplicate profiles, the choice follows the retained profile.
 - **Milestones:** Add outcomes with target dates, progress and notes from a project's overview. They travel with project sync and Markdown exports. **Create handoff** prepares an editable summary for a collaborator, with section choices and Markdown export or a print view. Review the draft before sharing it.

@@ -15,7 +15,7 @@ This is a buildless Manifest V3 Chrome extension. Load the repository root as an
 | `conflicts.js`, `duplicates.js` | Project conflict review and collaborator duplicate review. |
 | `README.md`, `docs/`, `CHANGELOG.md` | User, sync and maintenance documentation. |
 
-The editable workspace uses `chrome.storage.local`; `workspace.version` is currently `1`. A project has a stable ID and contains its own tasks, references, links and other fields. `workspace.ideas` and `workspace.collaboratorPool` are separate arrays. The GitHub data format stores one project JSON per stable folder, plus separate pool JSON files and `workspace-meta.json` for Inbox and badge. The optional linked checklist stays a Markdown file. Treat data schema changes as migrations: test old backups and existing GitHub files before shipping them.
+The editable workspace uses `chrome.storage.local`; `workspace.version` is currently `1`. A project has a stable ID and contains its own tasks, references, links and other fields. `workspace.ideas` and `workspace.collaboratorPool` are separate arrays. The GitHub data format stores one project JSON per stable folder, plus separate pool JSON files and `workspace-meta.json` for project order, Inbox and badge. The optional linked checklist stays a Markdown file. Treat data schema changes as migrations: test old backups and existing GitHub files before shipping them.
 
 ## Local checks
 

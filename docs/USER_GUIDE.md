@@ -1,6 +1,6 @@
 # User guide
 
-Research Project Manager 0.17.2 is an early beta Chrome extension. It opens as a full browser tab and keeps its workspace in the current Chrome profile. It works without GitHub; [sync and backups](SYNC_AND_BACKUPS.md) are optional but strongly recommended for data you want to keep.
+Research Project Manager 0.17.3 is an early beta Chrome extension. It opens as a full browser tab and keeps its workspace in the current Chrome profile. It works without GitHub; [sync and backups](SYNC_AND_BACKUPS.md) are optional but strongly recommended for data you want to keep.
 
 ## Install and open
 
@@ -61,7 +61,7 @@ In **Collaborator pool**, use **Add myself** or **This is me** on an existing pr
 
 ## Today in arXiv and appearance
 
-Open **Today in arXiv** and select **Enable arXiv access** once; accept Chrome’s prompt for `export.arxiv.org`. Choose arXiv subject categories in **Settings**. The feed covers today and the previous two calendar days in your browser's local time. It refreshes after 8 a.m. while Chrome runs, once per day and whenever categories change; **Refresh** fetches again. The extension stores a local cache and shows up to 200 papers. A public paper link opens arXiv. arXiv subject preferences and the cache remain on this browser.
+Open **Today in arXiv** and select **Enable arXiv access** once; accept Chrome’s prompt for `rss.arxiv.org`. Choose arXiv subject categories in **Settings**. The feed uses arXiv announcement dates and shows today plus the previous two calendar days when Chrome fetched those daily feeds. If Chrome was closed on a prior day, that day cannot be recovered from this daily feed. It refreshes after 8 a.m. while Chrome runs, once per day and whenever categories change; **Refresh** fetches again. The extension stores daily snapshots locally and loads longer lists in batches. A public paper link opens arXiv. arXiv subject preferences and the cache remain on this browser.
 
 **Settings** also holds text size, backup folder, GitHub connection and a workspace badge upload. Use **Backups** in the header for JSON export and import. The Sync now button is green after success and red when disconnected, pending, conflicted or in error. Check the adjacent status message; a previous synced time may remain after a later failure.
 
@@ -69,4 +69,4 @@ Open **Today in arXiv** and select **Enable arXiv access** once; accept Chrome�
 
 Drag a project card on the overview or a project name in the sidebar to change its position. A drop marker shows where it will land. The order is shared between the overview and sidebar, saved in JSON backups and synchronized through workspace metadata. Archived projects can be arranged separately from **Show archive**. You can also focus a project card or sidebar entry and press **Alt+Up** or **Alt+Down** to move it one position.
 
-If the feed reports a connection error, open Chrome’s extension details and check **Site access** for `export.arxiv.org`, then select **Refresh**. Without access, the app still shows cached papers and keeps your project data unchanged.
+If the feed reports a connection error, open Chrome’s extension details and check **Site access** for `rss.arxiv.org`, then select **Refresh**. Without access, the app still shows cached papers and keeps your project data unchanged.

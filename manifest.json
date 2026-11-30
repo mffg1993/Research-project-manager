@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Research Project Manager",
-  "version": "0.17.2",
+  "version": "0.17.3",
   "description": "A private, local-first workspace for research projects, tasks, notes and references.",
   "permissions": [
     "storage",
@@ -19,6 +19,6 @@
     "https://api.github.com/*"
   ],
   "optional_host_permissions": [
-    "https://export.arxiv.org/*"
+    "https://rss.arxiv.org/*"
   ]
 }

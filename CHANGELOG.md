@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.17.3 — early beta
+
+- Use arXiv’s official Atom announcement feed, so papers released today appear even if originally submitted earlier.
+- Keep daily snapshots for the current and previous two calendar days; show newly announced and cross-listed papers with full abstracts.
+- Request the narrow `rss.arxiv.org` permission instead of the old search API host.
+
+
 ## 0.17.2 — early beta
 
 - Fix arXiv feed requests blocked by browser cross-origin policy: request the narrow arXiv host permission explicitly and fetch through the background worker.

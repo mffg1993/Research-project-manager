@@ -1,6 +1,6 @@
 # Research Project Manager
 
-**Version 0.17.1 · Early beta · Chrome desktop**
+**Version 0.17.2 · Early beta · Chrome desktop**
 
 ## Start here
 
@@ -22,7 +22,7 @@ A separate, local-first browser extension for research projects. The local works
 - **Collaborator pool → Add myself / This is me:** Identify your own collaborator profile. The identity choice stays on this browser; the person itself can sync. When combining duplicate profiles, the choice follows the retained profile.
 - **Milestones:** Add outcomes with target dates, progress and notes from a project's overview. They travel with project sync and Markdown exports. **Create handoff** prepares an editable summary for a collaborator, with section choices and Markdown export or a print view. Review the draft before sharing it.
 - **References → Import .bib:** Choose a BibTeX file, review entries and import selected items into My references or Suggested for review. Entries with a matching key or DOI are flagged, and duplicate imports are blocked. A reference's **Note** records why it matters; the note appears in the project Markdown export.
-- **Today in arXiv:** Choose subjects in Settings. After 8 a.m. in your browser's local time, the extension fetches submissions from the current and previous two calendar days while Chrome is running; opening the workspace also checks for updates. It shows titles and full abstracts, with a manual Refresh. The subject choice and cached feed are local to each browser; it returns at most 200 papers per fetch.
+- **Today in arXiv:** Open the tab and select **Enable arXiv access** once when Chrome prompts, then choose subjects in Settings. After 8 a.m. in your browser's local time, the extension fetches submissions from the current and previous two calendar days while Chrome is running; opening the workspace also checks for updates. It shows titles and full abstracts, with a manual Refresh. The subject choice and cached feed are local to each browser; it returns at most 200 papers per fetch.
 - **Appearance and header:** Project pages use a subtle tint of the project's color. Upload a workspace badge in Settings, including a full image like the sidebar example; the image is resized and saved with the shared workspace. Sync now and its status are green after a successful sync and red when attention is needed. GitHub setup is in Settings, and JSON Import/Export is under Backups.
 
 ## Install in Chrome

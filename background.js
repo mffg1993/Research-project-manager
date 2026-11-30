@@ -7,21 +7,29 @@ chrome.alarms.onAlarm.addListener(a=>{if(a.name===PERIOD||a.name===DEBOUNCE)void
 const arxivDay=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const arxivStamp=d=>d.toISOString().slice(0,19).replace(/[-:T]/g,'');
 let arxivRunning=false;
-async function refreshArxivMorning(){
-  if(arxivRunning||new Date().getHours()<8)return;
+const ARXIV_ORIGIN='https://export.arxiv.org/*';
+async function refreshArxivMorning(force=false){
+  if(arxivRunning)return {ok:false,error:'An arXiv refresh is already running.'};
+  if(!force&&new Date().getHours()<8)return {ok:false,error:'The morning refresh starts at 8 a.m.'};
   arxivRunning=true;
   try{
-    const stored=await chrome.storage.local.get(['arxivPrefs','arxivFeedRaw']);
+    const stored=await chrome.storage.local.get(['arxivPrefs','arxivFeedRaw','arxivFeedAttemptAt','arxivFeedAttemptKey']);
     const categories=stored.arxivPrefs?.categories||['physics.optics','quant-ph'];
     const now=new Date(),day=arxivDay(now);
-    if(!Array.isArray(categories)||!categories.length||stored.arxivFeedRaw?.day===day&&JSON.stringify(stored.arxivFeedRaw.categories)===JSON.stringify(categories))return;
+    if(!Array.isArray(categories)||!categories.length)return {ok:false,error:'Choose an arXiv subject in Settings.'};
+    if(!force&&stored.arxivFeedRaw?.day===day&&JSON.stringify(stored.arxivFeedRaw.categories)===JSON.stringify(categories))return {ok:true};
+    const attemptKey=day+':'+JSON.stringify(categories);
+    if(!force&&stored.arxivFeedAttemptKey===attemptKey&&Date.now()-(stored.arxivFeedAttemptAt||0)<60*60*1000)return {ok:false,error:'Waiting to retry arXiv.'};
+    if(!await chrome.permissions.contains({origins:[ARXIV_ORIGIN]}))return {ok:false,error:'Allow arXiv access from the Today in arXiv tab.'};
+    await chrome.storage.local.set({arxivFeedAttemptAt:Date.now(),arxivFeedAttemptKey:attemptKey});
     const start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-2),end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
     const query='('+categories.map(c=>'cat:'+c).join(' OR ')+') AND submittedDate:['+arxivStamp(start)+' TO '+arxivStamp(end)+']';
     const response=await fetch('https://export.arxiv.org/api/query?search_query='+encodeURIComponent(query)+'&start=0&max_results=200&sortBy=submittedDate&sortOrder=descending');
     if(!response.ok)throw Error('arXiv request failed ('+response.status+').');
     const xml=await response.text();if(!xml.includes('<feed'))throw Error('arXiv feed was unavailable.');
-    await chrome.storage.local.set({arxivFeedRaw:{day,categories,fetchedAt:new Date().toISOString(),xml}});
-  }catch(error){await chrome.storage.local.set({arxivFeedError:error.message||'Could not refresh arXiv.'})}
+    await chrome.storage.local.set({arxivFeedRaw:{day,categories,fetchedAt:new Date().toISOString(),xml},arxivFeedError:''});
+    return {ok:true};
+  }catch(error){const message=error instanceof TypeError?'Could not reach arXiv. Check the extension’s Site access for export.arxiv.org, then try Refresh.':error.message||'Could not refresh arXiv.';await chrome.storage.local.set({arxivFeedError:message});return {ok:false,error:message}}
   finally{arxivRunning=false}
 }
 const apiPath=p=>p.split('/').map(encodeURIComponent).join('/');const enc=t=>{let bytes=new TextEncoder().encode(t),s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s)};const dec=s=>new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
@@ -77,4 +85,4 @@ if(r&&!base)pendingBases[id]={text:rt,sha:r.sha,path:r.path};else if(r&&base&&r.
 if(didDownload){const latest=await chrome.storage.local.get(['workspace','githubConnection']);if(JSON.stringify(latest.workspace)!==JSON.stringify(local)||latest.githubConnection?.repo!==g.repo||(typeof latest.githubConnection?.workspaceFolder==='string'?latest.githubConnection.workspaceFolder:'Research-Manager')!==folder){await deferSync();return}await chrome.storage.local.set({workspace:{...local,projects:nextProjects,...(nextIdeas===undefined?{}:{ideas:nextIdeas}),...(nextPeople===undefined?{}:{collaboratorPool:nextPeople}),...nextMeta},syncRevision:Date.now()})}
 await chrome.storage.local.set({projectSyncBases:{identity,projects:pendingBases}});if(conflicts.length)await status('conflict','Changes on both sides: '+conflicts.join(', ')+'. Local and GitHub versions are preserved; export a backup and reconcile manually.');else await status('synced',didDownload?'Downloaded project updates.':didUpload?'Project changes saved to GitHub.':'Projects are up to date.');
 }catch(e){await status('error',e.message||'Sync failed. Your local workspace is safe.')}finally{running=false}}
-function queueSync(){if(activeSync)return activeSync.then(()=>queueSync());activeSync=sync().finally(()=>{activeSync=null});return activeSync}chrome.runtime.onMessage.addListener((msg,_sender,sendResponse)=>{if(msg?.type==='research-sync-now'){queueSync().then(()=>sendResponse({ok:true}),()=>sendResponse({ok:false}));return true}});
+function queueSync(){if(activeSync)return activeSync.then(()=>queueSync());activeSync=sync().finally(()=>{activeSync=null});return activeSync}chrome.runtime.onMessage.addListener((msg,sender,sendResponse)=>{if(msg?.type==='research-sync-now'){queueSync().then(()=>sendResponse({ok:true}),()=>sendResponse({ok:false}));return true}if(msg?.type==='research-arxiv-refresh'&&sender.id===chrome.runtime.id){refreshArxivMorning(!!msg.force).then(sendResponse,err=>sendResponse({ok:false,error:err.message}));return true}});

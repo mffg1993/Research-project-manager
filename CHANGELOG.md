@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.2 — early beta
+
+- Fix arXiv feed requests blocked by browser cross-origin policy: request the narrow arXiv host permission explicitly and fetch through the background worker.
+- Show an access button and a useful error message when arXiv access is unavailable; retry failed automatic fetches at most hourly.
+
+
 ## 0.17.1 — early beta
 
 - Drag project cards or sidebar entries to reorder projects. The order persists locally, in backups and in GitHub workspace metadata.

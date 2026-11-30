@@ -43,4 +43,6 @@ Then load the unpacked extension in Chrome and exercise creating/editing a proje
 - Markdown and BibTeX are one-way project exports. Linked checklist updates are a separate GitHub operation and are not merged with project tasks.
 - The app does not automatically create backups, import externally edited project Markdown, verify ORCID ownership, or send email to collaborators.
 
-Version 0.17.0 adds `features.js`, `bib_import.js` and `arxiv.js` after the existing scripts. `background.js` also fetches the public arXiv feed after 8 a.m. using the extra manifest host permission. Test BibTeX nested braces, duplicate keys and DOI, workspace-meta conflicts, the arXiv date range and the browser UI before releasing.
+Version 0.17.0 adds `features.js`, `bib_import.js` and `arxiv.js` after the existing scripts. `background.js` also fetches the public arXiv feed after 8 a.m. using an optional arXiv host permission that the user grants from the feed tab. Test BibTeX nested braces, duplicate keys and DOI, workspace-meta conflicts, the arXiv date range and the browser UI before releasing.
+
+Version 0.17.2 routes all arXiv network requests through the service worker and checks `chrome.permissions.contains` before fetching. The feed tab uses `chrome.permissions.request` only after a user click. Mock a granted and a withheld host permission, a failed request, and a successful Atom response when testing this path.

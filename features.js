@@ -3,7 +3,7 @@
 let selfPersonId = '';
 const workspaceInbox = () => Array.isArray(db.inbox) ? db.inbox : (db.inbox = []);
 const milestones = p => Array.isArray(p.milestones) ? p.milestones : (p.milestones = []);
-const badgeData = () => typeof db.workspaceBadge === 'string' && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(db.workspaceBadge) && db.workspaceBadge.length < 100000 ? db.workspaceBadge : '';
+const badgeData = () => typeof db.workspaceBadge === 'string' && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(db.workspaceBadge) && db.workspaceBadge.length < 250000 ? db.workspaceBadge : '';
 const featureButton = (label, name, id = '', cls = 'secondary') => `<button type="button" class="${cls}" data-feature="${name}" data-id="${esc(id)}">${label}</button>`;
 
 function featureDialog(title, html) {
@@ -19,6 +19,7 @@ function featureDialog(title, html) {
 function renderBadge() {
   const el = $('#workspaceBadge'), url = badgeData();
   if (!el) return;
+  el.closest('.brand')?.classList.toggle('brand-custom',!!url);
   if (url) { el.replaceChildren(); const img = document.createElement('img'); img.alt = 'Workspace badge'; img.src = url; el.append(img) }
   else el.textContent = '✳';
 }
@@ -118,11 +119,11 @@ $('#importBtn').addEventListener('click',()=>$('#backupsMenu').hidden=true);
 $('#backupBtn').addEventListener('click',()=>$('#backupsMenu').hidden=true);
 // Extend the existing Settings dialog, preserving its backup folder and appearance controls.
 const oldSettings=$('#appearanceBtn').onclick;
-$('#appearanceBtn').onclick=async()=>{await oldSettings();const d=$$('dialog').find(x=>x.open&&x.querySelector('#saveAppearance'));if(!d)return;const foot=d.querySelector('.modal-foot');foot.insertAdjacentHTML('beforebegin',`<div class="backup-settings"><h3>Workspace badge</h3><p class="muted">Replace the square icon beside Research Workspace.</p><div class="feature-toolbar"><img id="badgePreview" class="badge-preview" alt="Badge preview"><input id="badgeFile" type="file" accept="image/png,image/jpeg,image/webp"><button class="secondary" type="button" id="badgeReset">Restore default</button></div></div><div class="backup-settings"><h3>GitHub workspace</h3><p class="muted">Connection, folders and sync migration.</p><button class="secondary" type="button" id="openGithubSettings">Configure GitHub</button></div><div class="backup-settings" id="arxivSettingsSlot"></div>`);
+$('#appearanceBtn').onclick=async()=>{await oldSettings();const d=$$('dialog').find(x=>x.open&&x.querySelector('#saveAppearance'));if(!d)return;const foot=d.querySelector('.modal-foot');foot.insertAdjacentHTML('beforebegin',`<div class="backup-settings"><h3>Workspace badge</h3><p class="muted">Upload a badge image for the sidebar, including its name and lettering if you wish.</p><div class="feature-toolbar"><img id="badgePreview" class="badge-preview" alt="Badge preview"><input id="badgeFile" type="file" accept="image/png,image/jpeg,image/webp"><button class="secondary" type="button" id="badgeReset">Restore default</button></div></div><div class="backup-settings"><h3>GitHub workspace</h3><p class="muted">Connection, folders and sync migration.</p><button class="secondary" type="button" id="openGithubSettings">Configure GitHub</button></div><div class="backup-settings" id="arxivSettingsSlot"></div>`);
   const preview=d.querySelector('#badgePreview');preview.src=badgeData()||'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48"><rect width="48" height="48" fill="#6a8bff" rx="11"/><text x="24" y="34" font-size="27" text-anchor="middle" fill="white">✳</text></svg>');
   d.querySelector('#openGithubSettings').onclick=()=>{d.close();showSettings().catch(e=>alert(e.message))};
   d.querySelector('#badgeReset').onclick=async()=>{delete db.workspaceBadge;await save();preview.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48"><rect width="48" height="48" fill="#6a8bff" rx="11"/><text x="24" y="34" font-size="27" text-anchor="middle" fill="white">✳</text></svg>')};
-  d.querySelector('#badgeFile').onchange=async ev=>{const file=ev.target.files?.[0];if(!file)return;try{if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>2000000)throw Error('Choose a PNG, JPEG or WebP under 2 MB.');const bitmap=await createImageBitmap(file),canvas=document.createElement('canvas');canvas.width=canvas.height=96;const ctx=canvas.getContext('2d'),size=Math.min(bitmap.width,bitmap.height);ctx.fillStyle='#6a8bff';ctx.fillRect(0,0,96,96);ctx.drawImage(bitmap,(bitmap.width-size)/2,(bitmap.height-size)/2,size,size,0,0,96,96);bitmap.close();const value=canvas.toDataURL('image/png');if(value.length>=100000)throw Error('The resized badge is too large.');db.workspaceBadge=value;await save();preview.src=value}catch(err){alert(err.message)}};
+  d.querySelector('#badgeFile').onchange=async ev=>{const file=ev.target.files?.[0];if(!file)return;try{if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>2000000)throw Error('Choose a PNG, JPEG or WebP under 2 MB.');const bitmap=await createImageBitmap(file),canvas=document.createElement('canvas'),scale=Math.min(1,320/bitmap.width,160/bitmap.height);canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();const value=canvas.toDataURL('image/png');if(value.length>=250000)throw Error('The resized badge is too large.');db.workspaceBadge=value;await save();preview.src=value}catch(err){alert(err.message)}};
   if(typeof attachArxivSettings==='function')attachArxivSettings(d.querySelector('#arxivSettingsSlot'));
 };
 chrome.storage.local.get('selfPersonId').then(x=>{selfPersonId=String(x.selfPersonId||'');render()});

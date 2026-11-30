@@ -19,6 +19,6 @@
     "https://api.github.com/*"
   ],
   "optional_host_permissions": [
-    "https://rss.arxiv.org/*"
+    "https://export.arxiv.org/*"
   ]
 }

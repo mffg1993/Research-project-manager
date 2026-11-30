@@ -1,6 +1,6 @@
 # Development and maintenance
 
-This is a buildless Manifest V3 Chrome extension. Load the repository root as an unpacked extension; there is no npm install, build step or hosted backend. GitHub data sync uses the browser's network access to the GitHub Contents API and the token entered by the user.
+This is a dependency-free Manifest V3 extension. Chrome can load the repository root as an unpacked extension; the Firefox and Safari test packages are made with `python3 tools/build_extensions.py`. There is no npm install or hosted backend. GitHub data sync uses the browser's network access to the GitHub Contents API and the token entered by the user.
 
 ## Source layout
 
@@ -37,14 +37,12 @@ Then load the unpacked extension in Chrome and exercise creating/editing a proje
 
 ## Current limits
 
-- Chrome desktop is the target; Edge can load an unpacked extension, while Safari is untested.
+- Chrome desktop is the original target; Firefox and Safari packages are prepared but still need hands-on checks. See `docs/BROWSER_PORTS.md`.
 - GitHub sync and multi-computer conflict flows still need real-world validation. The project conflict reviewer does not resolve pool conflicts.
 - The GitHub token resides unencrypted in browser-local extension storage; it is not put in workspace backups.
 - Markdown and BibTeX are one-way project exports. Linked checklist updates are a separate GitHub operation and are not merged with project tasks.
 - The app does not automatically create backups, import externally edited project Markdown, verify ORCID ownership, or send email to collaborators.
 
-Version 0.17.0 adds `features.js`, `bib_import.js` and `arxiv.js` after the existing scripts. `background.js` also fetches the public arXiv feed after 8 a.m. using an optional `rss.arxiv.org` host permission that the user grants from the feed tab. Test BibTeX nested braces, duplicate keys and DOI, workspace-meta conflicts, Atom announcement dates, prefix stripping, daily caching and the browser UI before releasing.
+Version 0.17.0 adds `features.js`, `bib_import.js` and `arxiv.js` after the existing scripts. `background.js` also fetches the public arXiv feed after 8 a.m. using an optional arXiv host permission that the user grants from the feed tab. Test BibTeX nested braces, duplicate keys and DOI, workspace-meta conflicts, the arXiv date range and the browser UI before releasing.
 
 Version 0.17.2 routes all arXiv network requests through the service worker and checks `chrome.permissions.contains` before fetching. The feed tab uses `chrome.permissions.request` only after a user click. Mock a granted and a withheld host permission, a failed request, and a successful Atom response when testing this path.
-
-Version 0.17.3 uses the official daily Atom feed at `rss.arxiv.org/atom/<category>`. Its `<published>` field is the announcement date, unlike the search API’s original submission date. Selected categories are joined with `+`; the extension keeps a snapshot for each fetched calendar day and discards older snapshots. It filters replacements and retains new and cross-listed papers. A day missed while Chrome was closed cannot be backfilled from the daily feed.

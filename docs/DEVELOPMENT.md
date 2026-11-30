@@ -15,7 +15,7 @@ This is a buildless Manifest V3 Chrome extension. Load the repository root as an
 | `conflicts.js`, `duplicates.js` | Project conflict review and collaborator duplicate review. |
 | `README.md`, `docs/`, `CHANGELOG.md` | User, sync and maintenance documentation. |
 
-The editable workspace uses `chrome.storage.local`; `workspace.version` is currently `1`. A project has a stable ID and contains its own tasks, references, links and other fields. `workspace.ideas` and `workspace.collaboratorPool` are separate arrays. The GitHub data format stores one project JSON per stable folder, plus separate pool JSON files. The optional linked checklist stays a Markdown file. Treat data schema changes as migrations: test old backups and existing GitHub files before shipping them.
+The editable workspace uses `chrome.storage.local`; `workspace.version` is currently `1`. A project has a stable ID and contains its own tasks, references, links and other fields. `workspace.ideas` and `workspace.collaboratorPool` are separate arrays. The GitHub data format stores one project JSON per stable folder, plus separate pool JSON files and `workspace-meta.json` for Inbox and badge. The optional linked checklist stays a Markdown file. Treat data schema changes as migrations: test old backups and existing GitHub files before shipping them.
 
 ## Local checks
 
@@ -42,3 +42,5 @@ Then load the unpacked extension in Chrome and exercise creating/editing a proje
 - The GitHub token resides unencrypted in browser-local extension storage; it is not put in workspace backups.
 - Markdown and BibTeX are one-way project exports. Linked checklist updates are a separate GitHub operation and are not merged with project tasks.
 - The app does not automatically create backups, import externally edited project Markdown, verify ORCID ownership, or send email to collaborators.
+
+Version 0.17.0 adds `features.js`, `bib_import.js` and `arxiv.js` after the existing scripts. `background.js` also fetches the public arXiv feed after 8 a.m. using the extra manifest host permission. Test BibTeX nested braces, duplicate keys and DOI, workspace-meta conflicts, the arXiv date range and the browser UI before releasing.

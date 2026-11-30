@@ -1,10 +1,10 @@
 # Research Project Manager
 
-**Version 0.16.1 · Early beta · Chrome desktop**
+**Version 0.17.0 · Early beta · Chrome desktop**
 
 ## Start here
 
-This repository contains the complete unpacked Chrome extension. For a first installation, use **Code → Download ZIP** on GitHub, extract it, and load the folder containing `manifest.json` at `chrome://extensions` with Developer mode enabled. The extension opens a workspace tab when you click its icon. Create a project, then use **Export backup** to save your workspace before connecting GitHub or updating the extension.
+This repository contains the complete unpacked Chrome extension. For a first installation, use **Code → Download ZIP** on GitHub, extract it, and load the folder containing `manifest.json` at `chrome://extensions` with Developer mode enabled. The extension opens a workspace tab when you click its icon. Create a project, then use **Backups → Export backup** to save your workspace before connecting GitHub or updating the extension.
 
 - [User guide](docs/USER_GUIDE.md): everyday projects, tasks, collaborators, ideas, links, references and exports.
 - [GitHub sync and backup guide](docs/SYNC_AND_BACKUPS.md): first connection, another computer, migration, conflicts and recovery.
@@ -13,6 +13,16 @@ This repository contains the complete unpacked Chrome extension. For a first ins
 **Privacy:** The repository containing this source code is separate from the optional repository configured inside the extension for research data. Keep the data repository private if it contains confidential projects, collaborator emails or notes. Never commit a GitHub token or an exported workspace backup.
 
 A separate, local-first browser extension for research projects. The local workspace runs without a server or account. Optionally connect to GitHub to sync your project data and share checklists with Markdown Tasks. It does not require ChatGPT or Google Drive.
+
+
+## New in 0.17.0
+
+- **Capture → Inbox:** Save a task, idea or link quickly, then use **Move to project** to file it. Inbox contents are in JSON backups and sync with the workspace badge through `workspace-meta.json`.
+- **Collaborator pool → Add myself / This is me:** Identify your own collaborator profile. The identity choice stays on this browser; the person itself can sync. When combining duplicate profiles, the choice follows the retained profile.
+- **Milestones:** Add outcomes with target dates, progress and notes from a project's overview. They travel with project sync and Markdown exports. **Create handoff** prepares an editable summary for a collaborator, with section choices and Markdown export or a print view. Review the draft before sharing it.
+- **References → Import .bib:** Choose a BibTeX file, review entries and import selected items into My references or Suggested for review. Entries with a matching key or DOI are flagged, and duplicate imports are blocked. A reference's **Note** records why it matters; the note appears in the project Markdown export.
+- **Today in arXiv:** Choose subjects in Settings. After 8 a.m. in your browser's local time, the extension fetches submissions from the current and previous two calendar days while Chrome is running; opening the workspace also checks for updates. It shows titles and full abstracts, with a manual Refresh. The subject choice and cached feed are local to each browser; it returns at most 200 papers per fetch.
+- **Appearance and header:** Project pages use a subtle tint of the project's color. Upload a square workspace badge in Settings; the image is resized and saved with the shared workspace. Sync now and its status are green after a successful sync and red when attention is needed. GitHub setup is in Settings, and JSON Import/Export is under Backups.
 
 ## Install in Chrome
 
@@ -26,15 +36,15 @@ Edge also supports unpacked extensions through `edge://extensions` and Developer
 
 ## What it does
 
-Create projects; add tasks with priorities, optional due dates, and notes; assign project colors and add collaborators with names and optional preferred emails; add task notes and subtasks; add links; add and review project references; and export a project's Markdown and `.bib` bibliography. Reference suggestions are entered manually; there is no automatic research or AI connection. Citation details are entered manually and should be checked before use.
+Create projects; add tasks with priorities, optional due dates, and notes; assign project colors and add collaborators with names and optional preferred emails; add task notes and subtasks; add links; add and review project references; and export a project's Markdown and `.bib` bibliography. Reference suggestions can be entered manually or imported from BibTeX. The optional arXiv feed fetches public paper titles and abstracts; it has no AI connection. Citation details are entered manually and should be checked before use.
 
 ## Where information is stored
 
 Data is stored in `chrome.storage.local` in the browser profile running the extension. It syncs between computers only when you configure the optional GitHub connection. Removing the extension or losing the browser profile can remove the data.
 
-Use **Export backup** regularly to save your entire workspace as JSON. By default Chrome opens a Save As dialog. Optionally select a backup folder in Settings; each export creates a uniquely named file in that folder. Chrome may ask to renew folder access after a restart. This setting does not create backups automatically. Keep the backup in a folder you control. Use **Import backup** to restore it on this or another computer. Import replaces the current workspace; export a backup before importing.
+Use **Backups → Export backup** regularly to save your entire workspace as JSON. By default Chrome opens a Save As dialog. Optionally select a backup folder in Settings; each export creates a uniquely named file in that folder. Chrome may ask to renew folder access after a restart. This setting does not create backups automatically. Keep the backup in a folder you control. Use **Backups → Import backup** to restore it on this or another computer. Import replaces the current workspace; export a backup before importing.
 
-Use **Export Markdown** within a project for a readable `.md` copy and **Export .bib** for its accepted references. In this first version these are one-way exports: editing the Markdown or BibTeX file outside the app does not update the workspace, and the app does not yet import Markdown project files. Optional GitHub sync stores project data in JSON as described below. An export is not a live shared database.
+Use **Export Markdown** within a project for a readable `.md` copy and **Export .bib** for its accepted references. Markdown remains a one-way export. You can import BibTeX into a project; editing an exported file outside the app does not automatically update the workspace. Optional GitHub sync stores project data in JSON as described below. An export is not a live shared database.
 
 To let a collaborator try the software, share the ZIP and installation instructions. Each person configures their own access to the shared private GitHub repository. Simultaneous conflicting edits require manual reconciliation.
 
@@ -45,10 +55,10 @@ Before updating, export a backup. Replace the files inside the extracted folder,
 ## GitHub project folders and automatic sync
 
 1. Export a JSON backup first, then replace files inside your existing extension folder and reload it at `chrome://extensions`.
-2. Open **GitHub workspace** and configure your private repository, a project workspace folder (default `Research-Manager`), the same checklist folder used in Markdown Tasks, and a fine-grained GitHub token limited to that repository with Contents read/write. The token is stored locally and unencrypted; it is not included in backups. Folder selection does not limit repository token permissions.
+2. Open **Settings → Configure GitHub** and configure your private repository, a project workspace folder (default `Research-Manager`), the same checklist folder used in Markdown Tasks, and a fine-grained GitHub token limited to that repository with Contents read/write. The token is stored locally and unencrypted; it is not included in backups. Folder selection does not limit repository token permissions.
 3. The extension automatically creates one folder per project. A folder name contains a short project ID for uniqueness and remains stable when the project is renamed. Each folder contains `project.json`, with that project's details, local tasks, notes, links and references. It is JSON, not a set of separately editable Markdown files. Linked checklists remain existing Markdown files in the configured to-do folder.
 4. Project changes sync after roughly 30 seconds; GitHub is checked about once a minute while Chrome is running. Chrome can delay alarms. **Sync now** is available. A per-project SHA and last common version help detect conflicts. If local and remote both changed, both versions are retained and the conflict is shown; export a backup and reconcile manually.
-5. The previous release stored everything in `Research-Manager/workspace.json`. When it exists, sync pauses. Back up first. If your browser has the workspace you want to keep, choose **GitHub workspace → Migrate current workspace**. This writes one project file per folder and leaves the old `workspace.json` untouched. Alternatively choose **Load previous workspace** to replace local data with that old file, then migrate. Loading replaces local data. Conflicting project files stop sync for those projects.
+5. The previous release stored everything in `Research-Manager/workspace.json`. When it exists, sync pauses. Back up first. If your browser has the workspace you want to keep, choose **Settings → Configure GitHub → Migrate current workspace**. This writes one project file per folder and leaves the old `workspace.json` untouched. Alternatively choose **Load previous workspace** to replace local data with that old file, then migrate. Loading replaces local data. Conflicting project files stop sync for those projects.
 6. In a project’s Tasks tab choose **Link checklist**, then select a Markdown file directly inside the configured to-do folder. **Load checklist** retrieves its current version; clicking its checkboxes immediately updates GitHub using the file SHA. A conflicting edit is rejected until you reload. Project-manager tasks and linked Markdown checklist tasks remain separate lists; linking does not migrate or combine them.
 
 Deleting a synced project records a tombstone in its existing JSON file so another browser can recognize the deletion; the file is not physically deleted. If a project is deleted on one device and edited on another, sync reports a conflict. Do not manually remove project.json files: a missing file is treated as a conflict. Live authenticated GitHub, Chrome and multi-device testing are still required. Use an exported backup and a test repository before relying on sync.

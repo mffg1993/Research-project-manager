@@ -4,10 +4,10 @@ The extension stores the working copy in `chrome.storage.local` in the current b
 
 ## Before connecting
 
-1. Choose **Export backup** and save the JSON somewhere you can find later.
+1. Choose **Backups → Export backup** and save the JSON somewhere you can find later.
 2. Create or choose a **private GitHub repository for your data**. If you use Markdown Tasks, use the repository and to-do folder containing its checklists. Avoid using a public repo for private notes or collaborator details.
 3. Create a fine-grained GitHub personal access token restricted to this data repository, with repository **Contents: Read and write** access. Keep the token out of screenshots, messages and the source repository. Each collaborator needs their own access and token.
-4. In **GitHub workspace**, enter `owner/repository`, the project workspace folder (default `Research-Manager`), the to-do checklist folder used by Markdown Tasks, and the token. A blank checklist folder means the repository root. Save the connection and use **Sync now** to check the result.
+4. In **Settings → Configure GitHub**, enter `owner/repository`, the project workspace folder (default `Research-Manager`), the to-do checklist folder used by Markdown Tasks, and the token. A blank checklist folder means the repository root. Save the connection and use **Sync now** to check the result.
 
 The token is stored unencrypted in this browser profile and is not in the backup. The folder choice does not limit the token's repository access. **Disconnect** removes the locally saved connection and token without removing project data from GitHub.
 
@@ -25,7 +25,7 @@ Sync compares each local project with its GitHub copy and their last common vers
 
 ## Set up another computer
 
-1. Install the same version of the extension and use the *same data repository and workspace folder* in **GitHub workspace**. Enter that computer's own token.
+1. Install the same version of the extension and use the *same data repository and workspace folder* in **Settings → Configure GitHub**. Enter that computer's own token.
 2. Before importing or adding projects, make a backup if this browser already has local work.
 3. Choose **Sync now**. A fresh installation with no local projects can fetch existing project files and pools from the repository. Confirm the expected projects and check the status message.
 4. To use a Markdown Tasks checklist, configure the same checklist folder, then link and load it from each project as needed.
@@ -36,21 +36,25 @@ If the two computers already contain different unsynchronized work, make backups
 
 An older version stored all projects in `<workspace-folder>/workspace.json`. When that file is present, the new folder-based sync pauses until you choose a migration path. Export a backup first.
 
-- If this browser already contains the workspace you want, choose **GitHub workspace → Migrate current workspace**. It writes project folders and leaves the old `workspace.json` untouched.
+- If this browser already contains the workspace you want, choose **Settings → Configure GitHub → Migrate current workspace**. It writes project folders and leaves the old `workspace.json` untouched.
 - If the old GitHub file contains the workspace you want, choose **Load previous workspace** first. This **replaces local workspace data**. Review it, then choose **Migrate current workspace**.
 
 Review any conflicts reported during migration; existing conflicting project files are not overwritten automatically.
 
 ## Resolve conflicts
 
-For a project conflict, first **Export backup** or choose **Download both copies** in **Review conflicts**. Compare the local and GitHub versions, then choose **Keep computer version** to upload local data or **Use GitHub version** to replace the local project. The extension asks for confirmation and checks that the project and GitHub file have not changed since you opened the reviewer. It retains local recovery copies; GitHub commit history retains earlier remote versions.
+For a project conflict, first **Backups → Export backup** or choose **Download both copies** in **Review conflicts**. Compare the local and GitHub versions, then choose **Keep computer version** to upload local data or **Use GitHub version** to replace the local project. The extension asks for confirmation and checks that the project and GitHub file have not changed since you opened the reviewer. It retains local recovery copies; GitHub commit history retains earlier remote versions.
 
 Idea-pool and collaborator-pool conflicts do not have the project conflict reviewer. Preserve both copies using backups and GitHub history, reconcile them manually, then sync again. If a GitHub checklist changed while you were viewing it, choose **Load checklist** again before changing its checkboxes.
 
 ## Backup and restore
 
-**Export backup** downloads a full workspace JSON file; if a backup folder is selected in Settings, a uniquely named file is written there on each click. Otherwise Chrome opens Save As. No automatic backup is made. The exported JSON does not contain the GitHub token or the local text-size setting.
+**Backups → Export backup** downloads a full workspace JSON file; if a backup folder is selected in Settings, a uniquely named file is written there on each click. Otherwise Chrome opens Save As. No automatic backup is made. The exported JSON does not contain the GitHub token or the local text-size setting.
 
-**Import backup** replaces the current local workspace after confirmation. Export the current workspace first, then import the desired JSON and check the projects, pools and GitHub status. An imported workspace can subsequently sync with a configured repository; if a different version already exists remotely, resolve the reported conflict before relying on either copy.
+**Backups → Import backup** replaces the current local workspace after confirmation. Export the current workspace first, then import the desired JSON and check the projects, pools and GitHub status. An imported workspace can subsequently sync with a configured repository; if a different version already exists remotely, resolve the reported conflict before relying on either copy.
 
 Keep backups outside the extension's folder and do not commit them to the source repository. Removing an extension or losing its browser profile may remove its local data.
+
+## New workspace data
+
+The Inbox and uploaded badge sync together in `<workspace-folder>/workspace-meta.json`. Each project carries its own milestones and reference notes in `project.json`. Your personal **Me** selection, arXiv subject choice and paper cache stay in each browser profile and are not in workspace backups. The Inbox and badge file has independent conflict detection: if edited on both computers, export a backup and compare before changing either copy.

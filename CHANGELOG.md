@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.17.0 — early beta
+
+- Add quick capture Inbox, milestones, collaborator handoffs, reference notes and BibTeX import.
+- Identify the current collaborator profile; allow a workspace badge and project color tint.
+- Add a configurable morning arXiv feed for three local calendar days.
+- Simplify the top bar with sync state colors, Settings for GitHub, and a Backups menu.
+- Sync Inbox and badge through independently versioned workspace metadata.
+
+
 ## 0.16.1 — early beta
 
 - Review possible duplicate collaborators and safely combine confirmed matches.

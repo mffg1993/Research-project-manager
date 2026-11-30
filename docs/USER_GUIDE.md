@@ -1,6 +1,6 @@
 # User guide
 
-Research Project Manager 0.16.1 is an early beta Chrome extension. It opens as a full browser tab and keeps its workspace in the current Chrome profile. It works without GitHub; [sync and backups](SYNC_AND_BACKUPS.md) are optional but strongly recommended for data you want to keep.
+Research Project Manager 0.17.0 is an early beta Chrome extension. It opens as a full browser tab and keeps its workspace in the current Chrome profile. It works without GitHub; [sync and backups](SYNC_AND_BACKUPS.md) are optional but strongly recommended for data you want to keep.
 
 ## Install and open
 
@@ -51,4 +51,16 @@ Use **References** to enter citations manually. Suggested references stay separa
 
 **Settings** lets you choose standard, large or larger text and optionally select a backup folder. Text size and folder selection are local to this browser. The chosen folder is used only when you click **Export backup**; backups are never scheduled automatically. Chrome may ask you to renew folder access. Without a chosen folder, Export backup opens Save As.
 
-The extension is an early beta. GitHub sync, conflict resolution, Chrome behavior and multi-computer use still require hands-on testing. Keep a JSON backup before updates, imports, migrations or conflict resolution. There is no automatic research or AI connection.
+The extension is an early beta. GitHub sync, conflict resolution, Chrome behavior and multi-computer use still require hands-on testing. Keep a JSON backup before updates, imports, migrations or conflict resolution. The optional arXiv feed fetches public titles and abstracts; it has no AI connection.
+
+## Capture, milestones, references and handoff
+
+Use **Capture** in the header to save a task, idea or URL in the Inbox without selecting a project. Open **Inbox → Move to project** when ready. On a project's overview, add milestones with targets and progress, and use **Create handoff** to select the useful sections, edit the draft, and export Markdown or open the print view. The print view can be saved as PDF using your browser's Print command.
+
+In **Collaborator pool**, use **Add myself** or **This is me** on an existing profile. Add that profile to a project to show the **Me** tag there. In **References**, choose **Import .bib** and review the checked entries before importing. Possible duplicate keys or DOIs start unchecked; duplicates are refused at import time. Use **Note** on a reference to add context. The note is included in project Markdown export but not BibTeX.
+
+## Today in arXiv and appearance
+
+Choose arXiv subject categories in **Settings**, then open **Today in arXiv**. The feed covers today and the previous two calendar days in your browser's local time. It refreshes after 8 a.m. while Chrome runs, once per day and whenever categories change; **Refresh** fetches again. The extension stores a local cache and shows up to 200 papers. A public paper link opens arXiv. arXiv subject preferences and the cache remain on this browser.
+
+**Settings** also holds text size, backup folder, GitHub connection and a workspace badge upload. Use **Backups** in the header for JSON export and import. The Sync now button is green after success and red when disconnected, pending, conflicted or in error. Check the adjacent status message; a previous synced time may remain after a later failure.

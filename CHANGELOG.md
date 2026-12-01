@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.18.0 — early beta
+
+- Show selected arXiv subject tags on each paper, including multiple subjects for cross-listed papers.
+- Star papers for later reading and browse them in the Saved tab after they leave the three-day feed.
+- Include saved titles, abstracts, links and categories in JSON backups and GitHub workspace metadata.
+
+
 ## 0.17.3 — early beta
 
 - Use arXiv’s official Atom announcement feed, so papers released today appear even if originally submitted earlier.

@@ -7,7 +7,29 @@ const ARXIV_CATEGORIES=[
   ['cond-mat.mes-hall','Mesoscale Physics'],['astro-ph','Astrophysics']
 ];
 const ARXIV_ORIGIN='https://rss.arxiv.org/*';
-let arxivPrefs={categories:['physics.optics','quant-ph']},arxivCache=null,arxivVisible=40,arxivRequest=null,arxivAccess=null;
+let arxivPrefs={categories:['physics.optics','quant-ph']},arxivCache=null,arxivVisible=40,arxivRequest=null,arxivAccess=null,arxivShelf='recent';
+const arxivCategoryLabel=code=>ARXIV_CATEGORIES.find(([id])=>id===code)?.[1]||code;
+function arxivSourceTags(item){
+  const matched=(item.savedSubjects||arxivPrefs.categories).filter(selected=>item.categories?.some(code=>code===selected||selected==='astro-ph'&&code.startsWith('astro-ph.')));
+  const codes=matched.length?matched:(item.categories||[]).slice(0,1);
+  return codes.map(code=>'<span class="arxiv-tag" title="'+esc(code)+'">'+esc(arxivCategoryLabel(code))+'</span>').join('');
+}
+const savedArxivPapers=()=>Array.isArray(db.savedPapers)?db.savedPapers.filter(p=>p&&typeof p.id==='string'&&typeof p.title==='string'):[];
+function arxivPaperMarkup(item){
+  const saved=savedArxivPapers().some(p=>p.id===item.id);
+  return '<article class="arxiv-paper"><button type="button" class="arxiv-star'+(saved?' is-saved':'')+'" data-arxiv-star="'+esc(item.id)+'" aria-pressed="'+saved+'" aria-label="'+(saved?'Remove from saved papers':'Save paper for later')+'" title="'+(saved?'Remove from saved':'Save for later')+'">'+(saved?'★ Saved':'☆ Save')+'</button><h3><a class="ref-link" target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(item.url))+'">'+esc(item.title)+'</a></h3><div class="arxiv-tags" aria-label="arXiv subjects">'+arxivSourceTags(item)+'</div><p>'+esc(item.abstract)+'</p></article>';
+}
+async function toggleSavedArxiv(id){
+  const current=savedArxivPapers();
+  if(current.some(p=>p.id===id))db.savedPapers=current.filter(p=>p.id!==id);
+  else{
+    const paper=arxivCache?.items?.find(p=>p.id===id);
+    if(!paper)return;
+    const savedSubjects=arxivPrefs.categories.filter(selected=>paper.categories?.some(code=>code===selected||selected==='astro-ph'&&code.startsWith('astro-ph.')));
+    db.savedPapers=[...current,{...paper,savedSubjects,savedAt:new Date().toISOString()}];
+  }
+  await save();
+}
 function acceptDailyFeeds(feeds){
   const range=arxivRange(),selected=JSON.stringify(arxivPrefs.categories);
   const recent=(Array.isArray(feeds)?feeds:[]).filter(f=>f?.xml&&f.day>=range.firstDay&&f.day<=range.day&&JSON.stringify(f.categories)===selected);
@@ -40,7 +62,8 @@ function arxivItems(xml){
     const version=Number(raw.match(/v(\d+)$/)?.[1]||1);
     const id=raw.match(/(?:abs\/|arxiv\.org:)([\w.\/-]+?)(?:v\d+)?$/i)?.[1]||'';
     const alternate=[...node.getElementsByTagNameNS(ns,'link')].find(x=>x.getAttribute('rel')==='alternate')?.getAttribute('href')||'';
-    return {id,title,abstract,published,announcementDay:published.slice(0,10),updated:value('updated'),version,announceType,url:id?'https://arxiv.org/abs/'+id:alternate};
+    const categories=[...new Set([...node.getElementsByTagNameNS(ns,'category')].map(x=>x.getAttribute('term')).filter(Boolean))];
+    return {id,title,abstract,published,announcementDay:published.slice(0,10),updated:value('updated'),version,announceType,categories,url:id?'https://arxiv.org/abs/'+id:alternate};
   }).filter(item=>{
     if(!item.id||!item.title||!item.abstract||!['new','cross'].includes(item.announceType)||seen.has(item.id))return false;
     seen.add(item.id);
@@ -49,11 +72,14 @@ function arxivItems(xml){
 }
 function renderArxiv(){
   const app=$('#app');if(!app)return;
-  const range=arxivRange(),items=(arxivCache?.items||[]).filter(p=>p.announcementDay>=range.firstDay&&p.announcementDay<=range.day);
+  const range=arxivRange(),recent=(arxivCache?.items||[]).filter(p=>p.announcementDay>=range.firstDay&&p.announcementDay<=range.day),items=arxivShelf==='saved'?[...savedArxivPapers()].sort((a,b)=>String(b.savedAt||'').localeCompare(String(a.savedAt||''))):recent;
   const selected=arxivPrefs.categories.map(c=>ARXIV_CATEGORIES.find(x=>x[0]===c)?.[1]||c).join(', ');
   const updated=arxivCache?.fetchedAt?new Date(arxivCache.fetchedAt).toLocaleString():'Not yet fetched';
   const groups={};for(const item of items.slice(0,arxivVisible)){const day=item.announcementDay;(groups[day]??=[]).push(item)}
-  app.innerHTML=`<div class="overline">RECENT PAPERS</div><div class="title-row"><div><h1>Today in arXiv</h1><p>Announced in the last three calendar days · ${esc(selected)}</p><p class="muted">Last fetched: ${esc(updated)}${arxivCache?.error?' · '+esc(arxivCache.error):''}</p></div><button class="secondary" id="refreshArxiv" ${arxivRequest||arxivAccess===false?'disabled':''}>${arxivRequest?'Refreshing…':'Refresh'}</button></div>${arxivAccess===false?'<div class="panel"><p>Allow this extension to read the public arXiv feed. Chrome will ask once for access to rss.arxiv.org.</p><button class="primary" id="enableArxiv">Enable arXiv access</button></div>':''}${items.length?Object.entries(groups).sort(([a],[b])=>b.localeCompare(a)).map(([day,group])=>`<h2 class="arxiv-date">${esc(new Date(day+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'}))}</h2><section class="panel">${group.map(item=>`<article class="arxiv-paper"><h3><a class="ref-link" target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(item.url))}">${esc(item.title)}</a></h3><p>${esc(item.abstract)}</p></article>`).join('')}</section>`).join(''):'<div class="panel empty">No cached papers for these dates. Refresh to fetch the latest feed.</div>'}${items.length>arxivVisible?`<button class="secondary" id="arxivMore">Load more</button>`:''}${items.length>=200?'<p class="muted">Load more to see the remaining results.</p>':''}`;
+  app.innerHTML=`<div class="overline">RECENT PAPERS</div><div class="title-row"><div><h1>Today in arXiv</h1><p>${arxivShelf==='saved'?'Saved for later · '+savedArxivPapers().length+' papers':'Announced in the last three calendar days · '+esc(selected)}</p><p class="muted">Last fetched: ${esc(updated)}${arxivCache?.error?' · '+esc(arxivCache.error):''}</p></div><button class="secondary" id="refreshArxiv" ${arxivRequest||arxivAccess===false?'disabled':''}>${arxivRequest?'Refreshing…':'Refresh'}</button></div><div class="arxiv-tabs" role="tablist" aria-label="Paper views"><button type="button" role="tab" id="arxivRecentTab" aria-selected="${arxivShelf==='recent'}" class="${arxivShelf==='recent'?'active':''}">Recent</button><button type="button" role="tab" id="arxivSavedTab" aria-selected="${arxivShelf==='saved'}" class="${arxivShelf==='saved'?'active':''}">Saved (${savedArxivPapers().length})</button></div>${arxivShelf==='recent'&&arxivAccess===false?'<div class="panel"><p>Allow this extension to read the public arXiv feed. Chrome will ask once for access to rss.arxiv.org.</p><button class="primary" id="enableArxiv">Enable arXiv access</button></div>':''}${items.length?Object.entries(groups).sort(([a],[b])=>b.localeCompare(a)).map(([day,group])=>`<h2 class="arxiv-date">${esc(new Date(day+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'}))}</h2><section class="panel">${group.map(arxivPaperMarkup).join('')}</section>`).join(''):arxivShelf==='saved'?'<div class="panel empty">No saved papers yet. Use the star on a paper to keep it here.</div>':'<div class="panel empty">No cached papers for these dates. Refresh to fetch the latest feed.</div>'}${items.length>arxivVisible?`<button class="secondary" id="arxivMore">Load more</button>`:''}${items.length>=200?'<p class="muted">Load more to see the remaining results.</p>':''}`;
+  app.querySelector('#arxivRecentTab').onclick=()=>{arxivShelf='recent';arxivVisible=40;renderArxiv()};
+  app.querySelector('#arxivSavedTab').onclick=()=>{arxivShelf='saved';arxivVisible=40;renderArxiv()};
+  app.querySelectorAll('[data-arxiv-star]').forEach(button=>button.onclick=()=>void toggleSavedArxiv(button.dataset.arxivStar).catch(error=>alert(error.message)));
   app.querySelector('#refreshArxiv').onclick=()=>void arxivMaybeRefresh(true);
   if(app.querySelector('#enableArxiv'))app.querySelector('#enableArxiv').onclick=async()=>{
     try{

@@ -15,7 +15,7 @@ This is a buildless Manifest V3 Chrome extension. Load the repository root as an
 | `conflicts.js`, `duplicates.js` | Project conflict review and collaborator duplicate review. |
 | `README.md`, `docs/`, `CHANGELOG.md` | User, sync and maintenance documentation. |
 
-The editable workspace uses `chrome.storage.local`; `workspace.version` is currently `1`. A project has a stable ID and contains its own tasks, references, links and other fields. `workspace.ideas` and `workspace.collaboratorPool` are separate arrays. The GitHub data format stores one project JSON per stable folder, plus separate pool JSON files and `workspace-meta.json` for project order, Inbox and badge. The optional linked checklist stays a Markdown file. Treat data schema changes as migrations: test old backups and existing GitHub files before shipping them.
+The editable workspace uses `chrome.storage.local`; `workspace.version` is currently `1`. A project has a stable ID and contains its own tasks, references, links and other fields. `workspace.ideas` and `workspace.collaboratorPool` are separate arrays. The GitHub data format stores one project JSON per stable folder, plus separate pool JSON files and `workspace-meta.json` for project order, saved arXiv papers, Inbox and badge. The optional linked checklist stays a Markdown file. Treat data schema changes as migrations: test old backups and existing GitHub files before shipping them.
 
 ## Local checks
 
@@ -48,3 +48,5 @@ Version 0.17.0 adds `features.js`, `bib_import.js` and `arxiv.js` after the exis
 Version 0.17.2 routes all arXiv network requests through the service worker and checks `chrome.permissions.contains` before fetching. The feed tab uses `chrome.permissions.request` only after a user click. Mock a granted and a withheld host permission, a failed request, and a successful Atom response when testing this path.
 
 Version 0.17.3 uses the official daily Atom feed at `rss.arxiv.org/atom/<category>`. Its `<published>` field is the announcement date, unlike the search API’s original submission date. Selected categories are joined with `+`; the extension keeps a snapshot for each fetched calendar day and discards older snapshots. It filters replacements and retains new and cross-listed papers. A day missed while Chrome was closed cannot be backfilled from the daily feed.
+
+Version 0.18.0 stores starred papers in `workspace.savedPapers`, including their title, abstract, URL, announcement day, categories and save time. The existing `workspace-meta.json` sync path accepts older files without this field and normalizes the saved baseline before comparing, avoiding false conflicts during upgrade. Test a paper with multiple selected categories and verify that a saved paper stays visible after the three-day feed expires.

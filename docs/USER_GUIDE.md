@@ -1,6 +1,6 @@
 # User guide
 
-Research Project Manager 0.17.3 is an early beta Chrome extension. It opens as a full browser tab and keeps its workspace in the current Chrome profile. It works without GitHub; [sync and backups](SYNC_AND_BACKUPS.md) are optional but strongly recommended for data you want to keep.
+Research Project Manager 0.18.0 is an early beta Chrome extension. It opens as a full browser tab and keeps its workspace in the current Chrome profile. It works without GitHub; [sync and backups](SYNC_AND_BACKUPS.md) are optional but strongly recommended for data you want to keep.
 
 ## Install and open
 
@@ -61,7 +61,7 @@ In **Collaborator pool**, use **Add myself** or **This is me** on an existing pr
 
 ## Today in arXiv and appearance
 
-Open **Today in arXiv** and select **Enable arXiv access** once; accept Chrome’s prompt for `rss.arxiv.org`. Choose arXiv subject categories in **Settings**. The feed uses arXiv announcement dates and shows today plus the previous two calendar days when Chrome fetched those daily feeds. If Chrome was closed on a prior day, that day cannot be recovered from this daily feed. It refreshes after 8 a.m. while Chrome runs, once per day and whenever categories change; **Refresh** fetches again. The extension stores daily snapshots locally and loads longer lists in batches. A public paper link opens arXiv. arXiv subject preferences and the cache remain on this browser.
+Open **Today in arXiv** and select **Enable arXiv access** once; accept Chrome’s prompt for `rss.arxiv.org`. Choose arXiv subject categories in **Settings**. The feed uses arXiv announcement dates and shows today plus the previous two calendar days when Chrome fetched those daily feeds. If Chrome was closed on a prior day, that day cannot be recovered from this daily feed. It refreshes after 8 a.m. while Chrome runs, once per day and whenever categories change; **Refresh** fetches again. The extension stores daily snapshots locally and loads longer lists in batches. Each paper shows the selected arXiv subject tags that match its feed categories; cross-listed papers can show multiple tags. Select the star beside a paper to save it for later; open **Saved** in the arXiv tab to read it after the daily feed expires. Select the star again to remove it. Saved papers keep their title, abstract, link and category tags in workspace backups and GitHub sync. A public paper link opens arXiv. arXiv subject preferences and the cache remain on this browser.
 
 **Settings** also holds text size, backup folder, GitHub connection and a workspace badge upload. Use **Backups** in the header for JSON export and import. The Sync now button is green after success and red when disconnected, pending, conflicted or in error. Check the adjacent status message; a previous synced time may remain after a later failure.
 

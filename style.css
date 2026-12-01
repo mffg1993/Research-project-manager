@@ -48,3 +48,7 @@ body{background:var(--workspace-page-bg,#f4f6fb);transition:background-color .2s
 
 /* Project ordering */
 .project-draggable{cursor:grab}.project-draggable:active{cursor:grabbing}.drag-grip{display:inline-block;color:#8f9eba;letter-spacing:-.2em;margin-right:7px}.card-grip{float:right;font-size:19px;line-height:1}.dragging-project{opacity:.45}.side.project-draggable.drop-before{box-shadow:inset 0 3px #8ca8ff}.side.project-draggable.drop-after{box-shadow:inset 0 -3px #8ca8ff}.project-card.drop-before{outline:3px solid #8ca8ff;outline-offset:1px}.project-card.drop-after{outline:3px dashed #516ad1;outline-offset:1px}
+
+.arxiv-tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 9px}.arxiv-tag{display:inline-block;border-radius:999px;background:#e8edff;color:#3654a7;border:1px solid #d0dbff;padding:2px 9px;font-size:.78rem;font-weight:700}
+
+.arxiv-tabs{display:flex;gap:8px;margin:0 0 20px;border-bottom:1px solid #dfe6f0}.arxiv-tabs button{border:0;border-bottom:3px solid transparent;background:transparent;padding:9px 13px;color:#73839a;cursor:pointer}.arxiv-tabs button.active{border-color:#4863ca;color:#354fb0;font-weight:700}.arxiv-paper .arxiv-star{float:right;margin:0 0 8px 12px;border:1px solid #d4def1;border-radius:8px;background:#fff;color:#5265a6;padding:5px 9px;font-size:.82rem;font-weight:700}.arxiv-paper .arxiv-star.is-saved{background:#fff4d6;border-color:#f4d17d;color:#865c10}.arxiv-paper .arxiv-star:hover{border-color:#8aa4e8}

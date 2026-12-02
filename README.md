@@ -1,6 +1,10 @@
 # Research Project Manager
 
-**Version 0.18.0 · Early beta · Chrome desktop**
+**Version 0.18.0 · Chrome desktop · Public preview**
+
+A local-first workspace for research projects, tasks, collaborators, ideas and references. Use it on its own, or connect a private GitHub data repository for synchronization. The source code is publicly shareable; project data remains in the browser and in any data repository you configure.
+
+**Desktop Chrome · manual installation · no Chrome Web Store listing.** Begin with a test workspace and export a backup before relying on sync across devices.
 
 ## Start here
 
@@ -9,8 +13,12 @@ This repository contains the complete unpacked Chrome extension. For a first ins
 - [User guide](docs/USER_GUIDE.md): everyday projects, tasks, collaborators, ideas, links, references and exports.
 - [GitHub sync and backup guide](docs/SYNC_AND_BACKUPS.md): first connection, another computer, migration, conflicts and recovery.
 - [Developer guide](docs/DEVELOPMENT.md): source layout, local checks, release and known limits.
+- [Noncommercial license](LICENSE.md): terms for use, modification and sharing.
+- [Sharing notes](docs/ANNOUNCEMENT.md): release description and suggested LinkedIn text.
+- [Security and privacy](SECURITY.md): storage, permissions and issue reporting.
+- [Release checks](docs/RELEASE_CHECKLIST.md): browser and sync validation before relying on important data.
 
-**Privacy:** The repository containing this source code is separate from the optional repository configured inside the extension for research data. Keep the data repository private if it contains confidential projects, collaborator emails or notes. Never commit a GitHub token or an exported workspace backup.
+**Privacy:** The public source repository is separate from the optional repository configured inside the extension for research data. Keep the data repository private if it contains confidential projects, collaborator emails or notes. Never commit a GitHub token or an exported workspace backup.
 
 A separate, local-first browser extension for research projects. The local workspace runs without a server or account. Optionally connect to GitHub to sync your project data and share checklists with Markdown Tasks. It does not require ChatGPT or Google Drive.
 
@@ -33,7 +41,13 @@ A separate, local-first browser extension for research projects. The local works
 4. Select **Load unpacked** and choose the extracted `research-project-manager` folder containing `manifest.json`.
 5. Pin the extension using Chrome's Extensions menu if desired. Click the extension icon to open the workspace in a new tab.
 
-Edge also supports unpacked extensions through `edge://extensions` and Developer mode. Safari would require a separate conversion and has not been tested.
+This release targets desktop Chrome. Edge can also load unpacked extensions, but its behavior has not been fully validated; Safari and mobile browsers are not supported.
+
+## License and preview status
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md) permits noncommercial use, modification and redistribution under its terms. Educational institutions and public research organizations are included among its permitted users. Commercial use requires separate permission from the copyright holder. This is **source available**, not an OSI open-source license.
+
+The local workspace is usable without GitHub, but live authenticated sync, cross-device conflicts and migrations still need broader testing. Back up your workspace before updating, importing or connecting GitHub, and begin with a disposable data repository. The GitHub token is kept in unencrypted local extension storage and is never included in workspace backups.
 
 ## What it does
 
@@ -47,7 +61,7 @@ Use **Backups → Export backup** regularly to save your entire workspace as JSO
 
 Use **Export Markdown** within a project for a readable `.md` copy and **Export .bib** for its accepted references. Markdown remains a one-way export. You can import BibTeX into a project; editing an exported file outside the app does not automatically update the workspace. Optional GitHub sync stores project data in JSON as described below. An export is not a live shared database.
 
-To let a collaborator try the software, share the ZIP and installation instructions. Each person configures their own access to the shared private GitHub repository. Simultaneous conflicting edits require manual reconciliation.
+To let a collaborator try the software, share this source repository and the installation instructions. Each person configures access to their own data repository, or to a shared private data repository when collaboration is intentional. Simultaneous conflicting edits require manual reconciliation.
 
 ## Updating the extension
 

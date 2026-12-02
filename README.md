@@ -15,6 +15,8 @@ This repository contains the complete unpacked Chrome extension. For a first ins
 - [Developer guide](docs/DEVELOPMENT.md): source layout, local checks, release and known limits.
 - [Noncommercial license](LICENSE.md): terms for use, modification and sharing.
 - [Sharing notes](docs/ANNOUNCEMENT.md): release description and suggested LinkedIn text.
+- [Security and privacy](SECURITY.md): storage, permissions and issue reporting.
+- [Release checks](docs/RELEASE_CHECKLIST.md): browser and sync validation before relying on important data.
 
 **Privacy:** The public source repository is separate from the optional repository configured inside the extension for research data. Keep the data repository private if it contains confidential projects, collaborator emails or notes. Never commit a GitHub token or an exported workspace backup.
 

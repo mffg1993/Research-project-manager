@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.1 — early beta
+
+- Import a colleague's editable Markdown handoff into a new or existing project after reviewing its tasks, milestones and links.
+- Preserve the original handoff, including notes and references, as a project note. Skip matching tasks, links and milestones when adding to an existing project.
+
 ## 0.18.0 — early beta
 
 - Show selected arXiv subject tags on each paper, including multiple subjects for cross-listed papers.

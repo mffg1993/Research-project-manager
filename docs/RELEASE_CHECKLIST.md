@@ -15,6 +15,7 @@ Record Chrome version, operating system, tested commit and pass/fail outcomes be
 - [ ] Create a disposable project, task, note, collaborator and reference; reload Chrome and verify persistence.
 - [ ] Export a JSON backup, import it into a separate test profile, and check restored data. Confirm the backup contains no token.
 - [ ] Test archiving and restoration, and exporting project Markdown and BibTeX.
+- [ ] Export an edited collaborator handoff and import it in another test profile. Check preview, new/existing project choices, preserved notes and references, and skipped matches on a repeated import.
 - [ ] Confirm optional arXiv permission is requested on user action and the feed handles denied permission or network errors.
 
 ## GitHub and linked checklists
